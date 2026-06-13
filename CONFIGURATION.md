@@ -230,6 +230,16 @@ l30d-client() {
 
 [`scripts/lib/categories.py`](skills/last30days/scripts/lib/categories.py) holds a table of `(category_id, trigger_keywords, peer_subreddits)`. If a client lives in a vertical that isn't covered (legal-tech, real-estate-tech, B2B HR SaaS), add a row. Pure data, no logic.
 
+Current built-in domain packs include AI generation/coding tools plus several applied intelligence verticals:
+
+- **NY/NJ real estate** — Montclair, Essex County, NYC/Brooklyn/Jersey City/Hoboken, station-area redevelopment, and transit-oriented development queries expand into local and real-estate communities.
+- **Commercial real estate** — LoopNet/Crexi, cap rates, office vacancy, retail/industrial leasing, NNN leases, and tenant-improvement queries expand into CRE/operator communities.
+- **Short-term rentals** — Airbnb/VRBO host, occupancy, STR regulation, AirDNA, and Inside Airbnb queries expand into host/property-management communities.
+- **Real-estate finance** — REIT earnings/refinancing, mortgage rates, debt maturities, DSCR/bridge/hard-money loans, cap-rate spreads, CMBS, and commercial mortgage queries expand into REIT, investing, security-analysis, and real-estate-investing communities.
+- **Automation monetization** — AI automation pain points, workflow automation agencies, analytics product ideas, concierge MVPs, micro-SaaS, and sell-automation queries expand into SaaS, founder, agency, small-business, and consulting communities.
+- **GitHub activity intelligence** — issue velocity, contributor activity, releases, repo adoption, pull-request velocity, and star-growth queries expand into GitHub/open-source/developer communities.
+- **Mesh network ops** — Tailscale, self-hosted agents, cron watchdogs, Telegram gateways, Wazuh-on-VPS, Docker/UFW, residential-IP fallback, and yt-dlp bot-wall queries expand into self-hosting/homelab/devops communities.
+
 Section 2a of `SKILL.md` documents the merging rule the skill applies when your topic matches a category.
 
 ### 4. Pre-built `--competitors-plan` JSON

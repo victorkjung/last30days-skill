@@ -38,6 +38,48 @@ class DetectCategoryHappyPath(unittest.TestCase):
     def test_sora_matches_video_generation(self):
         self.assertEqual(detect_category("Sora 2 prompts"), "ai_video_generation")
 
+    def test_montclair_multifamily_matches_ny_nj_real_estate(self):
+        self.assertEqual(
+            detect_category("Montclair NJ multifamily rent control Watchung Ave"),
+            "ny_nj_real_estate",
+        )
+
+    def test_loopnet_cap_rates_matches_commercial_real_estate(self):
+        self.assertEqual(
+            detect_category("LoopNet cap rates office vacancy"),
+            "commercial_real_estate",
+        )
+
+    def test_airbnb_regulation_matches_short_term_rentals(self):
+        self.assertEqual(
+            detect_category("Airbnb host regulation occupancy"),
+            "short_term_rentals",
+        )
+
+    def test_reit_refinancing_matches_real_estate_finance(self):
+        self.assertEqual(
+            detect_category("office REIT refinancing risk debt maturities"),
+            "real_estate_finance",
+        )
+
+    def test_agent_cron_watchdog_matches_mesh_ops(self):
+        self.assertEqual(
+            detect_category("Tailscale agent cron watchdog residential IP fallback"),
+            "mesh_network_ops",
+        )
+
+    def test_property_manager_pain_points_matches_automation_monetization(self):
+        self.assertEqual(
+            detect_category("property managers AI automation pain points pricing"),
+            "automation_monetization",
+        )
+
+    def test_github_issue_velocity_matches_github_activity_intelligence(self):
+        self.assertEqual(
+            detect_category("GitHub issue velocity release notes contributor activity"),
+            "github_activity_intelligence",
+        )
+
 
 class PeerSubsForHappyPath(unittest.TestCase):
     def test_image_generation_peer_subs_priority_order(self):
@@ -141,9 +183,10 @@ class CategoryMapInvariants(unittest.TestCase):
             )
 
     def test_category_count_is_in_expected_range(self):
-        # Sanity check: the map is intentionally small and curated.
-        self.assertGreaterEqual(len(CATEGORY_PEERS), 8)
-        self.assertLessEqual(len(CATEGORY_PEERS), 20)
+        # Sanity check: the map is curated, but now includes Victor workflow
+        # verticals (real estate, finance, STR, mesh ops, monetization).
+        self.assertGreaterEqual(len(CATEGORY_PEERS), 15)
+        self.assertLessEqual(len(CATEGORY_PEERS), 32)
 
 if __name__ == "__main__":
     unittest.main()
